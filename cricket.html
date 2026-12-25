@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cricket | The Sports Arena</title><style>
+:root{--red:#ed1c24;--red2:#ff3942;--bg:#090909;--panel:#151515;--muted:#a7a7a7;--line:#292929;--white:#f7f7f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.4px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{font-size:.9rem;color:#ddd}nav a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 10px;border-radius:6px}
+.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.68)),radial-gradient(circle at 80% 35%,#7b1015 0,#31090c 28%,#111 62%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:auto;padding:70px 22px;width:100%}
+.eyebrow{color:var(--red2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.98;margin:18px 0;max-width:780px;text-transform:uppercase;font-weight:950}
+h1 span{color:var(--red)}
+.hero p{max-width:600px;color:#ccc;font-size:1.08rem}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 19px;border-radius:5px;font-weight:800;border:1px solid var(--red);background:var(--red);color:white;cursor:pointer}
+.btn:hover{background:#c90f17}.btn.outline{background:transparent}
+.container{max-width:1180px;margin:auto;padding:58px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;line-height:1.1}
+.section-head p,.muted{color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.sport-card{background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid var(--line);padding:22px;border-radius:9px;transition:.2s;min-height:142px}
+.sport-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.sport-icon{font-size:2rem}.sport-card h3{margin:8px 0 2px}.sport-card p{color:var(--muted);font-size:.85rem}
+.feature-row{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.feature{background:linear-gradient(135deg,#241012,#141414 65%);border:1px solid #4a1b1e;border-radius:10px;padding:28px;min-height:220px}
+.feature .tag,.tag{display:inline-block;color:#fff;background:var(--red);font-size:.7rem;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:3px;text-transform:uppercase}
+.feature h3{font-size:1.7rem;margin:15px 0 8px}.feature p{color:#c7c7c7}
+.small-feature{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px}
+.small-feature h3{margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{background:#151515;color:white;border:1px solid #393939;padding:11px 13px;border-radius:5px;font-size:.95rem}
+input{flex:1;min-width:200px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.news-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.news-art{height:125px;background:linear-gradient(135deg,#4b1014,#171717);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.news-copy{padding:18px}.news-copy h3{margin:8px 0}.news-copy p{color:var(--muted);font-size:.9rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:560px;background:#121212}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{color:#ff656b;background:#1a1011;text-transform:uppercase;font-size:.78rem;letter-spacing:.8px}
+td{color:#ddd;font-size:.92rem}.status{color:#ff656b;font-weight:800}
+.notice{margin-top:14px;color:#aaa;font-size:.82rem}
+.about{background:#121212;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-inner{max-width:1180px;margin:auto;padding:48px 22px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about p{color:#bbb;margin-top:12px}
+footer{padding:28px 22px;text-align:center;color:#888;font-size:.85rem}
+footer strong{color:white}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.news-grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{align-items:flex-start}.menu-btn{display:block}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#101010;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.grid,.news-grid,.about-inner{grid-template-columns:1fr}.hero{min-height:390px}.container{padding-top:42px;padding-bottom:42px}}
+
+.cricket-section{border-top:1px solid var(--line)}
+.cricket-intro{margin-bottom:22px}
+.cricket-nav{display:flex;gap:9px;flex-wrap:wrap;padding:15px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.cricket-nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#151515;color:#eee;font-size:.85rem}
+.cricket-nav a:hover{border-color:var(--red);color:var(--red2)}
+.cricket-content{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cricket-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:23px;scroll-margin-top:90px;min-width:0}
+.cricket-topic h3{font-size:1.35rem;margin:7px 0 12px}
+.cricket-topic h4{color:#ff656b;margin:13px 0 5px}
+.cricket-topic p,.cricket-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}
+.cricket-list{padding-left:21px;margin-top:9px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.info-grid>div{background:#101010;border:1px solid var(--line);border-radius:7px;padding:13px;min-width:0}
+.info-grid h4{margin:0 0 5px}.info-grid p{margin:0;font-size:.88rem}
+.cricket-topic .table-wrap{margin-top:13px}
+.cricket-topic table{min-width:0}
+.cricket-topic th,.cricket-topic td{padding:10px 12px}
+@media(max-width:850px){.cricket-content{grid-template-columns:1fr}}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.cricket-topic{padding:18px}.cricket-nav{gap:7px}}
+
+
+.sport-card{display:block}.sport-card:hover{color:white}
+.sport-hero-img{width:100%;height:250px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block;margin:14px 0 22px;background:#171717}
+.guide-section{border-top:1px solid var(--line);scroll-margin-top:80px}
+.guide-image{width:100%;height:210px;object-fit:cover;border-radius:7px;margin:0 0 14px;display:block;background:#222}
+.guide-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}
+.guide-topic h3{font-size:1.25rem;margin:4px 0 10px}.guide-topic p,.guide-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}.guide-topic ul{padding-left:20px}
+.guide-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.guide-kicker{color:#ff656b;font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+@media(max-width:850px){.guide-content{grid-template-columns:1fr}.sport-hero-img{height:190px}}
+
+.page-wrap{max-width:1180px;margin:auto;padding:42px 22px}.backline{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.backline a{border:1px solid var(--line);padding:9px 13px;border-radius:5px;color:#eee}.backline a:hover{border-color:var(--red);color:var(--red2)}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.topic-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:23px}.topic-card h3{font-size:1.25rem;margin:6px 0 10px}.topic-card p{color:#c7c7c7;font-size:.96rem}.topic-number{color:#ff656b;font-size:.76rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.detail-hero{width:100%;height:310px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:18px 0 24px}.intro-box{background:linear-gradient(135deg,#241012,#141414 65%);border:1px solid #4a1b1e;border-radius:10px;padding:25px;margin-bottom:20px}.intro-box p{color:#ddd;margin-top:8px}.detail-title{font-size:clamp(2rem,5vw,3.4rem);margin:8px 0}.small-note{color:var(--muted);margin-top:20px;font-size:.88rem}@media(max-width:700px){.topic-grid{grid-template-columns:1fr}.detail-hero{height:205px}.topic-card{padding:18px}}</style></head><body><header><div class="nav"><a class="logo" href="index.html">THE <span>SPORTS</span> ARENA</a><nav><a href="index.html">Home</a><a href="index.html#sports">All Sports</a></nav></div></header><main><section class="container cricket-section" id="cricket">
+<div class="section-head"><div><div class="eyebrow">The complete guide</div><h2>🏏 Cricket</h2></div><p>History · Rules · Skills · Teams · Tournaments</p></div>
+<img alt="Cricket players on a field" class="sport-hero-img" loading="lazy" src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
+<div class="cricket-intro feature">
+<span class="tag">Sport guide</span>
+<h3>Understand the game. Explore every detail.</h3>
+<p>Cricket is a bat-and-ball sport played between two teams of eleven players. One side bats to score runs while the other bowls and fields to limit those runs and dismiss the batters. Matches require skill, teamwork, concentration, planning and respect for the laws of the game.</p>
+</div>
+<nav aria-label="Cricket topics" class="cricket-nav">
+<a href="#cricket-history">History</a><a href="#cricket-ground">Ground</a><a href="#cricket-formats">Formats</a><a href="#cricket-rules">Rules</a><a href="#cricket-skills">Skills</a><a href="#cricket-equipment">Equipment</a><a href="#cricket-world">World cricket</a><a href="#pakistan-cricket">Pakistan</a><a href="#cricket-glossary">Glossary</a>
+</nav>
+<div class="cricket-content">
+<article class="cricket-topic" id="cricket-history"><div class="eyebrow">01 · Background</div><h3>History of Cricket</h3>
+<p>Cricket developed in England over several centuries. It was being played by the 16th century and became more organised during the 18th century. The Marylebone Cricket Club (MCC), founded in 1787, became closely associated with the Laws of Cricket. The first widely recognised international match took place between Canada and the United States in 1844. The first recognised Test match, between Australia and England, was played in Melbourne in 1877. Cricket later spread around the world and grew into a major international sport.</p>
+</article>
+<article class="cricket-topic" id="cricket-ground"><div class="eyebrow">02 · Playing area</div><h3>The Cricket Ground and Pitch</h3>
+<p>A cricket match is played on a field, usually oval or circular in shape. At its centre is a rectangular pitch, 22 yards (20.12 metres) long, with a wicket at each end. Each wicket consists of three stumps with two bails resting on top. White lines called creases mark important positions around each wicket.</p>
+<div class="info-grid"><div><h4>Pitch</h4><p>The prepared central strip on which most deliveries are bowled.</p></div><div><h4>Wicket</h4><p>Three stumps and two bails at each end of the pitch.</p></div><div><h4>Creases</h4><p>Marked lines used to judge the bowler's delivery and the batter's ground.</p></div><div><h4>Boundary</h4><p>The edge of the field; a boundary can score four or six runs depending on how the ball reaches it.</p></div></div>
+</article>
+<article class="cricket-topic"><div class="eyebrow">03 · Team roles</div><h3>Players and Their Roles</h3>
+<p>Each team has eleven players. A team usually includes batters, bowlers, an all-rounder or two, and a wicketkeeper. The captain leads the side, sets plans and makes tactical decisions. Fielders work together to stop runs and create opportunities to dismiss batters.</p>
+<ul class="cricket-list"><li><strong>Batters:</strong> score runs and build the team's innings.</li><li><strong>Bowlers:</strong> deliver the ball and try to dismiss batters or restrict scoring.</li><li><strong>Wicketkeeper:</strong> fields behind the striker's wicket and can make catches and stumpings.</li><li><strong>All-rounders:</strong> contribute meaningfully with both batting and bowling.</li><li><strong>Captain:</strong> leads the team and plans field placements and bowling changes.</li></ul>
+</article>
+<article class="cricket-topic" id="cricket-formats"><div class="eyebrow">04 · Match types</div><h3>Formats of Cricket</h3>
+<div class="info-grid"><div><h4>Test Cricket</h4><p>The traditional international format. A match is scheduled for up to five days, and each team can have two innings.</p></div><div><h4>One Day International (ODI)</h4><p>A limited-overs international format in which each team normally has a maximum of 50 overs.</p></div><div><h4>Twenty20 (T20)</h4><p>A shorter format in which each team normally has a maximum of 20 overs.</p></div><div><h4>Domestic cricket</h4><p>Competitions organised within a country, including first-class, List A and domestic T20 tournaments.</p></div></div>
+</article>
+<article class="cricket-topic" id="cricket-rules"><div class="eyebrow">05 · How to play</div><h3>Basic Rules of Cricket</h3>
+<ol class="cricket-list"><li>Two teams compete; each team has eleven players.</li><li>A toss takes place before play. The toss-winning captain chooses whether to bat or field first.</li><li>The batting side sends two batters onto the field at a time.</li><li>The bowling side delivers the ball from one end of the pitch towards the batter at the other end.</li><li>An over consists of six valid balls. Some illegal deliveries, such as wides and no-balls, do not count as one of the six valid balls.</li><li>Batters score by running between the wickets, hitting boundaries or receiving extras.</li><li>When ten batters are out, the innings is complete; an innings can also end in other ways under the match rules.</li><li>The result depends on the runs scored and the format's playing conditions. Some matches can end in a tie or draw.</li></ol>
+</article>
+<article class="cricket-topic"><div class="eyebrow">06 · Scoring</div><h3>How Runs Are Scored</h3>
+<p>Batters can run between the wickets after hitting the ball. One, two or three runs can be completed in this way, and more are possible if the fielders allow it. If the ball reaches the boundary after touching the ground, the batting side scores four. If the batter hits it over the boundary without it touching the ground, the side scores six.</p>
+<p><strong>Extras</strong> are runs that are not credited to an individual batter. They include wides, no-balls, byes and leg-byes. The exact scoring depends on what happened during the delivery and the Laws of Cricket.</p>
+</article>
+<article class="cricket-topic"><div class="eyebrow">07 · Dismissals</div><h3>Ways a Batter Can Be Out</h3>
+<div class="info-grid"><div><h4>Bowled</h4><p>The delivery hits the stumps and dislodges a bail.</p></div><div><h4>Caught</h4><p>A fielder catches the ball after it has touched the bat, subject to the Laws.</p></div><div><h4>LBW</h4><p>Leg Before Wicket: the batter is out if the conditions of the LBW law are met.</p></div><div><h4>Run out</h4><p>The fielding side breaks a wicket while a batter is outside the ground and not safely home.</p></div><div><h4>Stumped</h4><p>The wicketkeeper puts down the wicket while the batter is out of their ground and not attempting a run, subject to the law.</p></div><div><h4>Hit wicket</h4><p>The batter breaks their own wicket in the circumstances covered by the law.</p></div><div><h4>Obstructing the field</h4><p>A batter wilfully obstructs or distracts the fielding side in a way covered by the law.</p></div><div><h4>Timed out / retired out</h4><p>Other dismissals that can apply under the relevant Laws and playing conditions.</p></div></div>
+</article>
+<article class="cricket-topic" id="cricket-skills"><div class="eyebrow">08 · Techniques</div><h3>Batting Skills and Shots</h3>
+<p>Good batting combines balance, footwork, timing, shot selection and concentration. Players choose shots according to the line and length of the delivery, field placements and match situation.</p>
+<div class="info-grid"><div><h4>Front-foot drive</h4><p>A controlled attacking shot played to a suitable full delivery.</p></div><div><h4>Cut shot</h4><p>A shot played square on the off side, commonly to a shorter and wider delivery.</p></div><div><h4>Pull and hook</h4><p>Horizontal-bat shots used against short-pitched deliveries.</p></div><div><h4>Sweep</h4><p>A shot played across the body, often against spin bowling.</p></div><div><h4>Flick</h4><p>A wrist-led shot commonly played towards the leg side.</p></div><div><h4>Defensive shot</h4><p>A controlled technique used to protect the wicket and manage risk.</p></div></div>
+</article>
+<article class="cricket-topic"><div class="eyebrow">09 · Bowling</div><h3>Types of Bowling</h3>
+<p>Bowlers use speed, movement, accuracy and changes of pace to challenge batters. Fast and medium-fast bowlers may use swing and seam movement. Spin bowlers use finger or wrist action to make the ball turn after pitching.</p>
+<div class="info-grid"><div><h4>Fast bowling</h4><p>Uses pace and bounce to challenge the batter.</p></div><div><h4>Swing bowling</h4><p>Uses movement of the ball through the air.</p></div><div><h4>Seam bowling</h4><p>Uses the seam and pitch conditions to create movement.</p></div><div><h4>Off-spin</h4><p>A finger-spin style that generally turns the ball from off to leg for a right-handed batter.</p></div><div><h4>Leg-spin</h4><p>A wrist-spin style that generally turns the ball from leg to off for a right-handed batter.</p></div><div><h4>Left-arm spin</h4><p>Includes left-arm orthodox finger spin and left-arm wrist spin.</p></div></div>
+<p><strong>Common delivery names:</strong> yorker, bouncer, slower ball, full toss, good-length delivery, googly, doosra and arm ball. These describe different lengths, speeds or types of movement.</p>
+</article>
+<article class="cricket-topic"><div class="eyebrow">10 · Fielding</div><h3>Fielding and Wicketkeeping</h3>
+<p>Fielders stop the ball, save runs, take catches and attempt run-outs. Their positions are selected by the captain according to the bowler, batter and match situation. The wicketkeeper wears gloves and protective equipment and stands behind the wicket to collect deliveries that pass the batter.</p>
+</article>
+<article class="cricket-topic" id="cricket-equipment"><div class="eyebrow">11 · Gear</div><h3>Cricket Equipment</h3>
+<div class="table-wrap"><table><thead><tr><th>Equipment</th><th>Purpose</th></tr></thead><tbody><tr><td>Bat</td><td>Used by the batter to hit the ball.</td></tr><tr><td>Ball</td><td>Delivered by the bowler.</td></tr><tr><td>Stumps and bails</td><td>Form the wicket at each end of the pitch.</td></tr><tr><td>Helmet</td><td>Protects the head and face.</td></tr><tr><td>Batting pads</td><td>Protect the lower legs.</td></tr><tr><td>Batting gloves</td><td>Protect the hands and improve grip.</td></tr><tr><td>Abdominal guard</td><td>Protective equipment worn by players where appropriate.</td></tr><tr><td>Cricket shoes</td><td>Provide grip and support on the playing surface.</td></tr><tr><td>Wicketkeeping gloves and pads</td><td>Specialist protective equipment for the wicketkeeper.</td></tr></tbody></table></div>
+</article>
+<article class="cricket-topic"><div class="eyebrow">12 · Officials</div><h3>Umpires and Match Officials</h3>
+<p>On-field umpires supervise play, apply the Laws, make decisions and communicate signals. A third umpire can review certain decisions using available video technology in competitions that use it. A match referee oversees the wider conduct of the match and ensures competition regulations are followed.</p>
+</article>
+<article class="cricket-topic" id="cricket-world"><div class="eyebrow">13 · International game</div><h3>Major Cricket Tournaments</h3>
+<div class="info-grid"><div><h4>ICC Men's Cricket World Cup</h4><p>The major international 50-over championship for men's national teams.</p></div><div><h4>ICC Women's Cricket World Cup</h4><p>The leading international 50-over championship for women's national teams.</p></div><div><h4>ICC Men's and Women's T20 World Cups</h4><p>International championships in the T20 format.</p></div><div><h4>World Test Championship</h4><p>An international league and final for leading men's Test teams.</p></div><div><h4>Champions Trophy</h4><p>An ICC men's 50-over tournament featuring leading teams.</p></div><div><h4>Asia Cup</h4><p>A regional tournament featuring Asian cricket teams.</p></div></div>
+</article>
+<article class="cricket-topic"><div class="eyebrow">14 · Professional leagues</div><h3>Domestic and Franchise Leagues</h3>
+<p>Professional cricket is also played in domestic competitions and franchise leagues. Examples include the Pakistan Super League (PSL), Indian Premier League (IPL), Big Bash League (BBL), Bangladesh Premier League (BPL), Caribbean Premier League (CPL), SA20 and The Hundred. Their formats and rules follow the regulations of their organisers.</p>
+</article>
+<article class="cricket-topic" id="pakistan-cricket"><div class="eyebrow">15 · National cricket</div><h3>Pakistan Cricket</h3>
+<p>Pakistan became a Test-playing nation in 1952. The national team won the 1992 Men's Cricket World Cup under captain Imran Khan and the 2009 Men's T20 World Cup under captain Younis Khan. Pakistan has a rich cricket tradition and has produced notable batters, fast bowlers, spinners, wicketkeepers and all-rounders.</p>
+<h4>Well-known Pakistani cricketers</h4><p>Imran Khan, Wasim Akram, Waqar Younis, Inzamam-ul-Haq, Javed Miandad, Shahid Afridi, Younis Khan, Misbah-ul-Haq, Babar Azam, Shaheen Shah Afridi and many others have made important contributions to Pakistan cricket.</p>
+</article>
+<article class="cricket-topic"><div class="eyebrow">16 · Around the world</div><h3>International Cricket Stars</h3>
+<p>Cricket history includes outstanding players from many countries. Examples include Don Bradman, Sachin Tendulkar, Virat Kohli, MS Dhoni, Ricky Ponting, Brian Lara, Muttiah Muralitharan, Jacques Kallis, Kane Williamson and James Anderson. Players are remembered for different skills, achievements and contributions to their teams.</p>
+</article>
+<article class="cricket-topic" id="cricket-glossary"><div class="eyebrow">17 · Key terms</div><h3>Cricket Glossary</h3>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Over</td><td>A set of six valid balls bowled from one end.</td></tr><tr><td>Maiden over</td><td>An over in which no runs are charged to the bowler.</td></tr><tr><td>Duck</td><td>A batter's score of zero when dismissed.</td></tr><tr><td>Half-century</td><td>A score of 50 runs by a batter.</td></tr><tr><td>Century</td><td>A score of 100 runs by a batter.</td></tr><tr><td>Hat-trick</td><td>A bowler dismisses three batters with three consecutive deliveries, under the relevant scoring convention.</td></tr><tr><td>Innings</td><td>A team's or batter's turn to bat.</td></tr><tr><td>Powerplay</td><td>A period of overs with fielding restrictions in limited-overs cricket.</td></tr><tr><td>No-ball</td><td>An illegal delivery for which the batting side receives an extra.</td></tr><tr><td>Wide</td><td>A delivery judged too wide or high for the batter to play a normal shot.</td></tr><tr><td>Free hit</td><td>A delivery on which the batter has special protection from most dismissals, as set by the playing conditions.</td></tr><tr><td>Follow-on</td><td>A Test-match rule that may require the team batting second to bat again immediately after a sufficiently large first-innings deficit.</td></tr></tbody></table></div>
+</article>
+<article class="cricket-topic"><div class="eyebrow">18 · Life skills</div><h3>Benefits and Spirit of Cricket</h3>
+<p>Playing cricket can encourage physical activity, coordination, agility and concentration. It also gives players opportunities to practise communication, teamwork, leadership, patience and decision-making. The Spirit of Cricket emphasises fair play, respect for opponents and officials, honesty and accepting decisions with good sportsmanship.</p>
+</article>
+<article class="cricket-topic"><div class="eyebrow">19 · Keep learning</div><h3>Explore Cricket Further</h3>
+<p>Cricket is a sport with a long history and detailed laws. The International Cricket Council (ICC) provides information about international competitions, while the Marylebone Cricket Club (MCC) publishes the Laws of Cricket. Always check official competition sources for current playing conditions, records and schedules.</p>
+</article>
+</div>
+</section><div class="page-wrap"><div class="backline"><a href="index.html">← Back to Home</a><a href="index.html#sports">Explore Other Sports</a></div></div></main><footer><strong>THE SPORTS ARENA</strong> · Every sport. Every moment.<div style="margin-top:18px;padding-top:16px;border-top:1px solid #444"><strong>ABOUT THE CREATOR</strong><p style="margin:8px 0 0;color:#ccc">Created by: <strong>IQRA FATEH</strong><br/>The Sports Arena is a student learning project made to help visitors explore and understand different sports.<br/>Thank you for visiting!</p></div></footer></body></html>

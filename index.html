@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sports Arena | Every Sport. Every Moment.</title>
+<style>
+:root{--red:#ed1c24;--red2:#ff3942;--bg:#090909;--panel:#151515;--muted:#a7a7a7;--line:#292929;--white:#f7f7f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.4px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{font-size:.9rem;color:#ddd}nav a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 10px;border-radius:6px}
+.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.68)),radial-gradient(circle at 80% 35%,#7b1015 0,#31090c 28%,#111 62%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:auto;padding:70px 22px;width:100%}
+.eyebrow{color:var(--red2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.98;margin:18px 0;max-width:780px;text-transform:uppercase;font-weight:950}
+h1 span{color:var(--red)}
+.hero p{max-width:600px;color:#ccc;font-size:1.08rem}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 19px;border-radius:5px;font-weight:800;border:1px solid var(--red);background:var(--red);color:white;cursor:pointer}
+.btn:hover{background:#c90f17}.btn.outline{background:transparent}
+.container{max-width:1180px;margin:auto;padding:58px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;line-height:1.1}
+.section-head p,.muted{color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.sport-card{background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid var(--line);padding:22px;border-radius:9px;transition:.2s;min-height:142px}
+.sport-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.sport-icon{font-size:2rem}.sport-card h3{margin:8px 0 2px}.sport-card p{color:var(--muted);font-size:.85rem}
+.feature-row{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.feature{background:linear-gradient(135deg,#241012,#141414 65%);border:1px solid #4a1b1e;border-radius:10px;padding:28px;min-height:220px}
+.feature .tag,.tag{display:inline-block;color:#fff;background:var(--red);font-size:.7rem;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:3px;text-transform:uppercase}
+.feature h3{font-size:1.7rem;margin:15px 0 8px}.feature p{color:#c7c7c7}
+.small-feature{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px}
+.small-feature h3{margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{background:#151515;color:white;border:1px solid #393939;padding:11px 13px;border-radius:5px;font-size:.95rem}
+input{flex:1;min-width:200px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.news-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.news-art{height:125px;background:linear-gradient(135deg,#4b1014,#171717);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.news-copy{padding:18px}.news-copy h3{margin:8px 0}.news-copy p{color:var(--muted);font-size:.9rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:560px;background:#121212}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{color:#ff656b;background:#1a1011;text-transform:uppercase;font-size:.78rem;letter-spacing:.8px}
+td{color:#ddd;font-size:.92rem}.status{color:#ff656b;font-weight:800}
+.notice{margin-top:14px;color:#aaa;font-size:.82rem}
+.about{background:#121212;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-inner{max-width:1180px;margin:auto;padding:48px 22px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about p{color:#bbb;margin-top:12px}
+footer{padding:28px 22px;text-align:center;color:#888;font-size:.85rem}
+footer strong{color:white}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.news-grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{align-items:flex-start}.menu-btn{display:block}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#101010;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.grid,.news-grid,.about-inner{grid-template-columns:1fr}.hero{min-height:390px}.container{padding-top:42px;padding-bottom:42px}}
+
+.cricket-section{border-top:1px solid var(--line)}
+.cricket-intro{margin-bottom:22px}
+.cricket-nav{display:flex;gap:9px;flex-wrap:wrap;padding:15px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.cricket-nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#151515;color:#eee;font-size:.85rem}
+.cricket-nav a:hover{border-color:var(--red);color:var(--red2)}
+.cricket-content{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cricket-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:23px;scroll-margin-top:90px;min-width:0}
+.cricket-topic h3{font-size:1.35rem;margin:7px 0 12px}
+.cricket-topic h4{color:#ff656b;margin:13px 0 5px}
+.cricket-topic p,.cricket-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}
+.cricket-list{padding-left:21px;margin-top:9px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.info-grid>div{background:#101010;border:1px solid var(--line);border-radius:7px;padding:13px;min-width:0}
+.info-grid h4{margin:0 0 5px}.info-grid p{margin:0;font-size:.88rem}
+.cricket-topic .table-wrap{margin-top:13px}
+.cricket-topic table{min-width:0}
+.cricket-topic th,.cricket-topic td{padding:10px 12px}
+@media(max-width:850px){.cricket-content{grid-template-columns:1fr}}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.cricket-topic{padding:18px}.cricket-nav{gap:7px}}
+
+
+.sport-card{display:block}.sport-card:hover{color:white}
+.sport-hero-img{width:100%;height:250px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block;margin:14px 0 22px;background:#171717}
+.guide-section{border-top:1px solid var(--line);scroll-margin-top:80px}
+.guide-image{width:100%;height:210px;object-fit:cover;border-radius:7px;margin:0 0 14px;display:block;background:#222}
+.guide-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}
+.guide-topic h3{font-size:1.25rem;margin:4px 0 10px}.guide-topic p,.guide-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}.guide-topic ul{padding-left:20px}
+.guide-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.guide-kicker{color:#ff656b;font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+@media(max-width:850px){.guide-content{grid-template-columns:1fr}.sport-hero-img{height:190px}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html">THE <span>SPORTS</span> ARENA</a>
+<button aria-label="Toggle navigation" class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="index.html#home">Home</a><a href="index.html#sports">Sports</a><a href="index.html#news">News</a>
+<a href="index.html#fixtures">Fixtures</a><a href="index.html#about">About</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">One arena. Every sport.</div>
+<h1>Feel the <span>game.</span><br/>Live the action.</h1>
+<p>Explore detailed guides to 16 sports. Choose any sport to open its own page with history, rules, skills, equipment and major competitions.</p>
+<div class="actions"><a class="btn" href="#sports">EXPLORE SPORTS</a><a class="btn outline" href="#fixtures">VIEW FIXTURES</a></div>
+</div>
+</section>
+<section class="container" id="sports">
+<div class="section-head"><div><div class="eyebrow">Find your game</div><h2>Explore all sports</h2></div><p>Discover a world of competition.</p></div>
+<div class="controls"><input id="sportSearch" oninput="filterSports()" placeholder="Search a sport..." type="search"/></div>
+<div class="grid" id="sportGrid">
+<a class="sport-card" data-name="cricket" href="cricket.html"><div class="sport-icon">🏏</div><h3>Cricket</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="football soccer" href="football.html"><div class="sport-icon">⚽</div><h3>Football</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="basketball" href="basketball.html"><div class="sport-icon">🏀</div><h3>Basketball</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="tennis" href="tennis.html"><div class="sport-icon">🎾</div><h3>Tennis</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="hockey" href="hockey.html"><div class="sport-icon">🏑</div><h3>Hockey</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="volleyball" href="volleyball.html"><div class="sport-icon">🏐</div><h3>Volleyball</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="badminton" href="badminton.html"><div class="sport-icon">🏸</div><h3>Badminton</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="boxing" href="boxing.html"><div class="sport-icon">🥊</div><h3>Boxing</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="formula 1 motorsport racing" href="motorsport.html"><div class="sport-icon">🏎️</div><h3>Motorsport</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="swimming" href="swimming.html"><div class="sport-icon">🏊</div><h3>Swimming</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="athletics running" href="athletics.html"><div class="sport-icon">🏃</div><h3>Athletics</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="wrestling" href="wrestling.html"><div class="sport-icon">🤼</div><h3>Wrestling</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="golf" href="golf.html"><div class="sport-icon">⛳</div><h3>Golf</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="rugby" href="rugby.html"><div class="sport-icon">🏉</div><h3>Rugby</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="table tennis" href="table-tennis.html"><div class="sport-icon">🏓</div><h3>Table Tennis</h3><p>Open the detailed guide →</p></a>
+<a class="sport-card" data-name="cycling" href="cycling.html"><div class="sport-icon">🚴</div><h3>Cycling</h3><p>Open the detailed guide →</p></a>
+</div>
+<p class="muted" id="noResults" style="display:none;margin-top:16px">No sports found. Try another search.</p>
+<p class="notice">Select any sport card to open its own detailed page. Use your browser’s Back button to return here.</p></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="container" id="news">
+<div class="section-head"><div><div class="eyebrow">Stay in the game</div><h2>Sports centre</h2></div><p>Stories, features and updates.</p></div>
+<div class="feature-row">
+<article class="feature"><span class="tag">Featured</span><h3>Every sport has a story.</h3><p>Explore the athletes, teams, tournaments and unforgettable moments that make sport exciting across the globe.</p></article>
+<article class="small-feature"><div class="sport-icon">🌍</div><h3>From local fields to world stages</h3><p class="muted">Follow a wide range of sports and discover competitions played around the world.</p></article>
+</div>
+<div class="news-grid" style="margin-top:18px">
+<article class="news-card"><div class="news-art">🏆</div><div class="news-copy"><span class="tag">Features</span><h3>What makes a great champion?</h3><p>Learn about preparation, teamwork, discipline and sporting spirit.</p></div></article>
+<article class="news-card"><div class="news-art">📅</div><div class="news-copy"><span class="tag">Guide</span><h3>Understanding tournaments</h3><p>A simple guide to leagues, knockout rounds, finals and championships.</p></div></article>
+<article class="news-card"><div class="news-art">⭐</div><div class="news-copy"><span class="tag">Athletes</span><h3>Meet the world of sports</h3><p>Discover different roles, skills and achievements across sports.</p></div></article>
+</div>
+</section>
+<section class="container" id="fixtures">
+<div class="section-head"><div><div class="eyebrow">Plan your viewing</div><h2>Fixtures &amp; results</h2></div><p>Example layout</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Sport</th><th>Event</th><th>Details</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Cricket</td><td>International match</td><td>Team A vs Team B</td><td class="status">Demo entry</td></tr>
+<tr><td>Football</td><td>League fixture</td><td>Club A vs Club B</td><td class="status">Demo entry</td></tr>
+<tr><td>Tennis</td><td>Tour event</td><td>Singles match</td><td class="status">Demo entry</td></tr>
+<tr><td>Basketball</td><td>League game</td><td>Team A vs Team B</td><td class="status">Demo entry</td></tr>
+</tbody>
+</table></div>
+<p class="notice">These are sample entries for the website design, not live fixtures or scores. Live updates can be connected later using a reliable sports data provider.</p>
+</section>
+<section class="about" id="about">
+<div class="about-inner">
+<div><div class="eyebrow">Our mission</div><h2>For the love of sport.</h2></div>
+<p>The Sports Arena is a sports discovery website designed for fans of every game. Our goal is to bring sports categories, helpful guides, event information and exciting stories together in one place.</p>
+</div>
+</section>
+</main>
+<footer><strong>THE SPORTS ARENA</strong> · Every sport. Every moment.<br/>© 2026 The Sports Arena. Made for sports fans.<div style="margin-top:18px;padding-top:16px;border-top:1px solid #444"><strong>ABOUT THE CREATOR</strong><p style="margin:8px 0 0;color:#ccc">Created by: <strong>IQRA FATEH</strong><br/>The Sports Arena is a student learning project made to help visitors explore and understand different sports.<br/>Thank you for visiting!</p></div></footer>
+<script>
+function filterSports(){
+  const query=document.getElementById('sportSearch').value.trim().toLowerCase();
+  const cards=[...document.querySelectorAll('.sport-card')];
+  let shown=0;
+  cards.forEach(card=>{
+    const match=card.dataset.name.includes(query)||card.innerText.toLowerCase().includes(query);
+    card.style.display=match?'':'none';
+    if(match) shown++;
+  });
+  document.getElementById('noResults').style.display=shown?'none':'block';
+}
+</script>
+</body>
+</html>

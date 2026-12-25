@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Basketball | The Sports Arena</title><meta name="description" content="A detailed educational guide to Basketball: history, rules, skills, equipment and competitions."><style>
+:root{--red:#ed1c24;--red2:#ff3942;--bg:#090909;--panel:#151515;--muted:#a7a7a7;--line:#292929;--white:#f7f7f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.4px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{font-size:.9rem;color:#ddd}nav a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;color:white;border:1px solid var(--line);padding:7px 10px;border-radius:6px}
+.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.68)),radial-gradient(circle at 80% 35%,#7b1015 0,#31090c 28%,#111 62%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:auto;padding:70px 22px;width:100%}
+.eyebrow{color:var(--red2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.98;margin:18px 0;max-width:780px;text-transform:uppercase;font-weight:950}
+h1 span{color:var(--red)}
+.hero p{max-width:600px;color:#ccc;font-size:1.08rem}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 19px;border-radius:5px;font-weight:800;border:1px solid var(--red);background:var(--red);color:white;cursor:pointer}
+.btn:hover{background:#c90f17}.btn.outline{background:transparent}
+.container{max-width:1180px;margin:auto;padding:58px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;line-height:1.1}
+.section-head p,.muted{color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.sport-card{background:linear-gradient(145deg,#1c1c1c,#101010);border:1px solid var(--line);padding:22px;border-radius:9px;transition:.2s;min-height:142px}
+.sport-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.sport-icon{font-size:2rem}.sport-card h3{margin:8px 0 2px}.sport-card p{color:var(--muted);font-size:.85rem}
+.feature-row{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.feature{background:linear-gradient(135deg,#241012,#141414 65%);border:1px solid #4a1b1e;border-radius:10px;padding:28px;min-height:220px}
+.feature .tag,.tag{display:inline-block;color:#fff;background:var(--red);font-size:.7rem;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:3px;text-transform:uppercase}
+.feature h3{font-size:1.7rem;margin:15px 0 8px}.feature p{color:#c7c7c7}
+.small-feature{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px}
+.small-feature h3{margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{background:#151515;color:white;border:1px solid #393939;padding:11px 13px;border-radius:5px;font-size:.95rem}
+input{flex:1;min-width:200px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.news-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.news-art{height:125px;background:linear-gradient(135deg,#4b1014,#171717);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.news-copy{padding:18px}.news-copy h3{margin:8px 0}.news-copy p{color:var(--muted);font-size:.9rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:560px;background:#121212}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{color:#ff656b;background:#1a1011;text-transform:uppercase;font-size:.78rem;letter-spacing:.8px}
+td{color:#ddd;font-size:.92rem}.status{color:#ff656b;font-weight:800}
+.notice{margin-top:14px;color:#aaa;font-size:.82rem}
+.about{background:#121212;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-inner{max-width:1180px;margin:auto;padding:48px 22px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about p{color:#bbb;margin-top:12px}
+footer{padding:28px 22px;text-align:center;color:#888;font-size:.85rem}
+footer strong{color:white}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.news-grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{align-items:flex-start}.menu-btn{display:block}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#101010;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.grid,.news-grid,.about-inner{grid-template-columns:1fr}.hero{min-height:390px}.container{padding-top:42px;padding-bottom:42px}}
+
+.cricket-section{border-top:1px solid var(--line)}
+.cricket-intro{margin-bottom:22px}
+.cricket-nav{display:flex;gap:9px;flex-wrap:wrap;padding:15px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.cricket-nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:#151515;color:#eee;font-size:.85rem}
+.cricket-nav a:hover{border-color:var(--red);color:var(--red2)}
+.cricket-content{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cricket-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:23px;scroll-margin-top:90px;min-width:0}
+.cricket-topic h3{font-size:1.35rem;margin:7px 0 12px}
+.cricket-topic h4{color:#ff656b;margin:13px 0 5px}
+.cricket-topic p,.cricket-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}
+.cricket-list{padding-left:21px;margin-top:9px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.info-grid>div{background:#101010;border:1px solid var(--line);border-radius:7px;padding:13px;min-width:0}
+.info-grid h4{margin:0 0 5px}.info-grid p{margin:0;font-size:.88rem}
+.cricket-topic .table-wrap{margin-top:13px}
+.cricket-topic table{min-width:0}
+.cricket-topic th,.cricket-topic td{padding:10px 12px}
+@media(max-width:850px){.cricket-content{grid-template-columns:1fr}}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.cricket-topic{padding:18px}.cricket-nav{gap:7px}}
+
+
+.sport-card{display:block}.sport-card:hover{color:white}
+.sport-hero-img{width:100%;height:250px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block;margin:14px 0 22px;background:#171717}
+.guide-section{border-top:1px solid var(--line);scroll-margin-top:80px}
+.guide-image{width:100%;height:210px;object-fit:cover;border-radius:7px;margin:0 0 14px;display:block;background:#222}
+.guide-topic{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:22px;min-width:0}
+.guide-topic h3{font-size:1.25rem;margin:4px 0 10px}.guide-topic p,.guide-topic li{color:#c7c7c7;font-size:.94rem;margin-top:8px}.guide-topic ul{padding-left:20px}
+.guide-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.guide-kicker{color:#ff656b;font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+@media(max-width:850px){.guide-content{grid-template-columns:1fr}.sport-hero-img{height:190px}}
+
+.page-wrap{max-width:1180px;margin:auto;padding:42px 22px}.backline{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.backline a{border:1px solid var(--line);padding:9px 13px;border-radius:5px;color:#eee}.backline a:hover{border-color:var(--red);color:var(--red2)}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.topic-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:23px}.topic-card h3{font-size:1.25rem;margin:6px 0 10px}.topic-card p{color:#c7c7c7;font-size:.96rem}.topic-number{color:#ff656b;font-size:.76rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.detail-hero{width:100%;height:310px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:18px 0 24px}.intro-box{background:linear-gradient(135deg,#241012,#141414 65%);border:1px solid #4a1b1e;border-radius:10px;padding:25px;margin-bottom:20px}.intro-box p{color:#ddd;margin-top:8px}.detail-title{font-size:clamp(2rem,5vw,3.4rem);margin:8px 0}.small-note{color:var(--muted);margin-top:20px;font-size:.88rem}@media(max-width:700px){.topic-grid{grid-template-columns:1fr}.detail-hero{height:205px}.topic-card{padding:18px}}</style></head><body><header><div class="nav"><a class="logo" href="index.html">THE <span>SPORTS</span> ARENA</a><nav><a href="index.html">Home</a><a href="index.html#sports">All Sports</a><a href="index.html#about">About</a></nav></div></header><main class="page-wrap"><div class="eyebrow">The complete sports guide</div><h1 class="detail-title">🏀 Basketball</h1><div class="backline"><a href="index.html">← Back to Home</a><a href="index.html#sports">Explore Other Sports</a></div><img class="detail-hero" src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1400&q=85" alt="Basketball in action"><section class="intro-box"><span class="tag">Learn the game</span><p>Basketball was invented by Canadian physical-education instructor James Naismith in 1891 in Springfield, Massachusetts. The game spread through schools, colleges and clubs and became an international sport. FIBA is the world governing body. Basketball became an Olympic medal sport for men in 1936 and for women in 1976.</p></section><div class="section-head"><div><div class="eyebrow">Learn step by step</div><h2>Complete Basketball Guide</h2></div><p>History · Rules · Skills · Equipment · Competitions</p></div><div class="topic-grid"><article class="topic-card"><div class="topic-number">01 · SPORT GUIDE</div><h3>History and development</h3><p>Basketball was invented by Canadian physical-education instructor James Naismith in 1891 in Springfield, Massachusetts. The game spread through schools, colleges and clubs and became an international sport. FIBA is the world governing body. Basketball became an Olympic medal sport for men in 1936 and for women in 1976.</p></article><article class="topic-card"><div class="topic-number">02 · SPORT GUIDE</div><h3>Court and equipment</h3><p>The game is played on a rectangular court with a basket at each end. Court markings include the centre circle, sidelines, end lines, free-throw lines, restricted areas and three-point arcs. A regulation basketball, backboards, rims, nets, a scoreboard and a shot clock are used. Court dimensions and some rules differ between FIBA and professional leagues.</p></article><article class="topic-card"><div class="topic-number">03 · SPORT GUIDE</div><h3>Teams and positions</h3><p>Each team has five players on the court at one time. Traditional positions are point guard, shooting guard, small forward, power forward and centre. The point guard often organises the offence; wings may shoot and defend; forwards and centres often rebound and play near the basket. Modern players frequently perform several roles.</p></article><article class="topic-card"><div class="topic-number">04 · SPORT GUIDE</div><h3>Game length and objective</h3><p>The objective is to score more points than the opposing team by putting the ball through its basket from above. FIBA games have four ten-minute quarters; NBA games have four twelve-minute quarters. If the score is tied at the end of regulation, overtime periods are played according to the competition rules.</p></article><article class="topic-card"><div class="topic-number">05 · SPORT GUIDE</div><h3>Scoring system</h3><p>A successful free throw is worth one point. A field goal made from inside the three-point line is worth two points, while a shot made from beyond the line is worth three. The location of the shooter’s feet when taking off determines whether a shot counts as a two- or three-pointer.</p></article><article class="topic-card"><div class="topic-number">06 · SPORT GUIDE</div><h3>Violations and fouls</h3><p>Players normally move the ball by dribbling or passing. Travelling occurs when a player illegally moves their feet while holding the ball; double dribbling is restarting a dribble after ending one. The ball is out of bounds when it touches a boundary line or something outside the court. Personal fouls involve illegal contact, while technical fouls concern conduct or rule administration.</p></article><article class="topic-card"><div class="topic-number">07 · SPORT GUIDE</div><h3>Skills and strategies</h3><p>Core skills include dribbling with either hand, chest and bounce passing, shooting, lay-ups, rebounding, screening, blocking and stealing. Teams may use man-to-man or zone defence. Offensively, spacing, passing, movement without the ball and well-timed screens help create open shots. Good teams balance individual ability with communication and teamwork.</p></article><article class="topic-card"><div class="topic-number">08 · SPORT GUIDE</div><h3>Officials and substitutions</h3><p>A crew of referees and table officials administers the game, recording points, fouls, time-outs and substitutions. Players can be substituted during permitted stoppages. The shot clock limits how long a team may control the ball before attempting a shot, encouraging active play; its exact duration depends on the competition.</p></article><article class="topic-card"><div class="topic-number">09 · SPORT GUIDE</div><h3>Major competitions and formats</h3><p>Major events include the Olympic basketball tournaments, FIBA Basketball World Cup, FIBA Women’s Basketball World Cup, NBA, WNBA and national leagues. 3x3 basketball is a recognised format played by three players per team on one basket, with its own time and scoring rules.</p></article><article class="topic-card"><div class="topic-number">10 · SPORT GUIDE</div><h3>Benefits and sportsmanship</h3><p>Basketball develops coordination, balance, agility, endurance and decision-making. Players learn to communicate, share responsibility and respond to changing situations. Respect for opponents, officials and teammates, along with following the rules, helps keep the game competitive and enjoyable.</p></article></div><p class="small-note">Educational overview. Competition rules can vary by governing body, age group and event. For official details, consult the relevant international federation and current competition rulebook.</p></main><footer><strong>THE SPORTS ARENA</strong> · Every sport. Every moment.<div style="margin-top:18px;padding-top:16px;border-top:1px solid #444"><strong>ABOUT THE CREATOR</strong><p style="margin:8px 0 0;color:#ccc">Created by: <strong>IQRA FATEH</strong><br/>The Sports Arena is a student learning project made to help visitors explore and understand different sports.<br/>Thank you for visiting!</p></div></footer></body></html>
